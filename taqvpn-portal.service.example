@@ -1,0 +1,23 @@
+[Unit]
+Description=TaqVPN public registration beta
+After=network.target
+
+[Service]
+Type=simple
+User=taqvpn-portal
+Group=taqvpn
+WorkingDirectory=/opt/taqvpn
+ExecStart=/usr/bin/python3 /opt/taqvpn/portal.py --db /var/lib/taqvpn-portal/beta.db serve --trusted-local-proxy
+Restart=on-failure
+UMask=0007
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/taqvpn-portal
+InaccessiblePaths=/var/lib/taqvpn-admin
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

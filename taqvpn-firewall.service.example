@@ -1,0 +1,14 @@
+[Unit]
+Description=TaqVPN restricted tunnel forwarding
+Before=wg-quick@wg0.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/usr/sbin/nft -c -f /etc/wireguard/taqvpn.nft
+ExecStart=/usr/sbin/nft -f /etc/wireguard/taqvpn.nft
+ExecStop=/usr/sbin/nft delete table inet taqvpn_filter
+ExecStop=/usr/sbin/nft delete table ip taqvpn_nat
+
+[Install]
+WantedBy=multi-user.target
